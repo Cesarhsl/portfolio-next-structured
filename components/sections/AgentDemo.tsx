@@ -48,8 +48,8 @@ export function AgentDemo({ start }: { start: boolean }) {
   }, [running, phase, typed]);
 
   return (
-    <div ref={ref} className="relative">
-      <div aria-hidden className="absolute -inset-8 -z-10 rounded-[2.5rem] bg-[radial-gradient(closest-side,var(--glow-a),transparent)] blur-2xl" />
+    <div ref={ref} className="relative min-w-0">
+      <div aria-hidden className="absolute -inset-y-8 inset-x-0 -z-10 rounded-[2.5rem] sm:-inset-8 bg-[radial-gradient(closest-side,var(--glow-a),transparent)] blur-2xl" />
 
       <div className="card overflow-hidden !rounded-3xl">
         <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
@@ -81,7 +81,7 @@ export function AgentDemo({ start }: { start: boolean }) {
             )}
           </AnimatePresence>
 
-          <div className="flex flex-col gap-2 pl-10">
+          <div className="flex min-w-0 flex-col gap-2 pl-10">
             {STEPS.map((s, i) => {
               const visible = phase >= i + 2;
               const done = phase > i + 2;
@@ -99,7 +99,7 @@ export function AgentDemo({ start }: { start: boolean }) {
                       ) : (
                         <Loader2 className="size-3.5 shrink-0 animate-spin text-accent" />
                       )}
-                      <span className="truncate">
+                      <span className="min-w-0 truncate">
                         <span className="text-fg">{s.call}</span>
                         <span className="text-fg-subtle">({s.arg})</span>
                       </span>
