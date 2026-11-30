@@ -1,43 +1,51 @@
-# Portfólio (Next.js App Router) — versão estruturada
+# Portfólio — César Lima
 
-Este projeto é uma adaptação para uma estrutura **Next.js (App Router)** mais leve, modular e fácil de manter.
+Portfólio pessoal (AI Engineer · AI Fullstack · Liderança Técnica), publicado em
+[cesarportfolio.netlify.app](https://cesarportfolio.netlify.app).
+
+## Stack
+
+- **Next.js 16** (App Router, páginas estáticas pré-renderizadas) + **React 19**
+- **Tailwind CSS v4** — tokens de cor em OKLCH, configuração direto no CSS (`app/globals.css`)
+- **Motion** (antigo Framer Motion) — animações de entrada, timeline e microinterações
+- **Lenis** — scroll suave
+- **next-themes** + View Transitions API — troca de tema claro/escuro com revelação circular
+
+## Editando o conteúdo
+
+Todo o texto do site fica em **[`lib/content.ts`](lib/content.ts)**: dados de contato,
+resumo, experiências, projetos, stack e formação. Não é preciso mexer nos componentes.
 
 ## Estrutura
 
-- `app/`
-  - `layout.tsx` (providers globais, metadados, fontes)
-  - `page.tsx` (home)
-  - `globals.css` (tailwind + design system)
-  - `providers.tsx` (React Query, Tooltip, Toasters, ThemeProvider)
-- `components/`
-  - `pages/` (composição de páginas)
-  - `layout/` (Header/Footer)
-  - `sections/` (Hero, Skills, Projects, About, Contact)
-  - `common/` (LoadingScreen, ScrollToTop, etc.)
-  - `ui/` (shadcn/radix)
-- `hooks/`, `lib/`, `public/`
+```
+app/
+  layout.tsx            fontes, metadados, SEO (JSON-LD)
+  page.tsx              composição das seções
+  globals.css           design system (paleta, tipografia fluida, utilitários)
+  opengraph-image.tsx   imagem de prévia para LinkedIn/WhatsApp (gerada no build)
+  sitemap.ts, robots.ts
+components/
+  intro/LoadingScreen   tela de abertura (o conteúdo já está no HTML por baixo)
+  layout/               Header, Footer, barra de progresso de leitura
+  sections/             Hero, AgentDemo, About, Experience, Projects, Stack, Education, Contact
+  ui/                   Reveal, SpotlightCard, SectionHeading, ThemeToggle, ícones de marca
+lib/
+  content.ts            conteúdo
+```
 
-## Como rodar
+## Rodando
 
-### 1) Instalar dependências
+Requer Node.js 20.9+.
+
 ```bash
 npm install
+npm run dev        # http://localhost:3000
+npm run build      # build de produção
+npm run lint
+npm run typecheck
 ```
 
-### 2) Ambiente de desenvolvimento
-```bash
-npm run dev
-```
+## Deploy
 
-Acesse: `http://localhost:3000`
-
-### 3) Build / produção
-```bash
-npm run build
-npm run start
-```
-
-## Observações
-
-- O tema (dark/light) é controlado por `next-themes` e integrado no `Header`.
-- O projeto foi mantido o mais fiel possível ao original, mas agora com **App Router** e **componentização** mais organizada.
+O Netlify detecta o Next.js automaticamente; `netlify.toml` fixa a versão do Node.
