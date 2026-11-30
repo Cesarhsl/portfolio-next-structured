@@ -1,9 +1,10 @@
-import { FlatCompat } from '@eslint/eslintrc';
-import js from '@eslint/js';
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
 
-const compat = new FlatCompat({ baseDirectory: import.meta.dirname });
-
-export default [
-  js.configs.recommended,
-  ...compat.extends('next/core-web-vitals'),
+const config = [
+  ...nextVitals,
+  ...nextTs,
+  { ignores: [".next/**", "out/**", "node_modules/**", "next-env.d.ts"] },
 ];
+
+export default config;
