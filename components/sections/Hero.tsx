@@ -49,8 +49,8 @@ export function Hero() {
     <section id="inicio" className="relative flex min-h-[100svh] items-center overflow-x-clip pb-16 pt-32 md:pt-36">
       <div aria-hidden className="grid-bg pointer-events-none absolute inset-0 -z-10" />
 
-      <div className="container-page grid items-center gap-14 lg:grid-cols-[1.15fr_1fr] lg:gap-10">
-        <motion.div variants={container} initial="hidden" animate={ready ? "shown" : "hidden"}>
+      <div className="container-page grid grid-cols-1 items-center gap-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10">
+        <motion.div className="min-w-0" variants={container} initial="hidden" animate={ready ? "shown" : "hidden"}>
           <motion.p variants={item} className="eyebrow mb-8 flex flex-wrap items-center gap-x-3 gap-y-2">
             <span className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 normal-case tracking-normal text-fg-muted">
               <span className="relative flex size-2">
@@ -105,6 +105,7 @@ export function Hero() {
         </motion.div>
 
         <motion.div
+          className="min-w-0"
           initial={{ opacity: 0, y: 40, scale: 0.97 }}
           animate={ready ? { opacity: 1, y: 0, scale: 1 } : undefined}
           transition={{ duration: 1.2, delay: 0.35, ease: EASE_FLUID }}
